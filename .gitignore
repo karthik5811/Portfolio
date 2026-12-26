@@ -1,0 +1,27 @@
+# Dependencies and generated builds
+node_modules/
+dist/
+Portfolio.html
+.vite/
+coverage/
+test-results/
+playwright-report/
+*.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc
+
+# Local tools and editor settings
+.taste-source/
+.taste-skill/
+.agents/
+.codex/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio built with React, Vite and WebGL",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/offline.mjs",
+    "preview": "vite preview",
+    "test": "npm run build && node tests/review.mjs && node tests/check-motion.mjs && node tests/scroll-test.mjs",
+    "format": "prettier --write src scripts tests index.html package.json"
+  },
+  "type": "module",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  },
+  "private": true
+}
