@@ -46,7 +46,7 @@ export default function App() {
                 href={"#" + n.toLowerCase()}
                 onClick={() => toggle(false)}
               >
-                {n}
+                {n === "Packages" ? "Compare plans" : n}
               </a>
             ))}
           </nav>
