@@ -56,6 +56,7 @@ export default [
     name: "Mint Dental",
     category: "AI Receptionist",
     url: "#mint-dental",
+    liveUrl: "https://mint-dental-demo.karthiknani347.workers.dev/",
     image: mint,
     headline: "The front desk, after hours.",
     summary:

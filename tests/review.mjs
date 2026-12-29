@@ -57,16 +57,22 @@ for (const [width, height] of [
       throw Error("Missing image");
     await link.click();
     await page.locator("dialog[open]").waitFor({ timeout: 3000 });
-    if (url === "#luxespace") {
-      for (const selector of [".projects .live-demo", "dialog .live-demo"]) {
+    const expected = {
+      "#luxespace": "https://luxespace.karthiknani347.workers.dev/",
+      "#mint-dental": "https://mint-dental-demo.karthiknani347.workers.dev/",
+    }[url];
+    if (expected) {
+      for (const selector of [
+        `article:has(.preview[href="${url}"]) .live-demo`,
+        "dialog .live-demo",
+      ]) {
         const demo = page.locator(selector);
         if (
           !(await demo.isVisible()) ||
-          (await demo.getAttribute("href")) !==
-            "https://luxespace.karthiknani347.workers.dev/" ||
+          (await demo.getAttribute("href")) !== expected ||
           (await demo.getAttribute("target")) !== "_blank"
         )
-          throw Error("Invalid LuxeSpace demo link");
+          throw Error(`Invalid ${url} demo link`);
       }
     }
     if (!page.url().endsWith(url)) throw Error("Project mismatch");
