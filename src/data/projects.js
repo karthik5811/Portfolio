@@ -31,6 +31,7 @@ export default [
     name: "LuxeSpace",
     category: "AI Designer",
     url: "#luxespace",
+    liveUrl: "https://luxespace.karthiknani347.workers.dev/",
     image: luxe,
     headline: "A new room, before the first coat of paint.",
     summary:
@@ -42,15 +43,14 @@ export default [
       ],
       [
         "The same room, side by side",
-        "Drag the divider across the original photo to compare it with a preview. The standard tool adjusts colour. With Gemini connected, homeowners can generate a new design concept and download it for discussion.",
+        "Choose one of five sample rooms and drag the divider to compare it with a prepared design concept. Upload your own photo for a colour preview in your browser.",
       ],
       [
         "A brief the designer can use",
-        "Homeowners can include their estimate with a consultation request. The server recalculates the total before forwarding the brief to Cloudflare D1 or a webhook when configured. Demo mode validates the form without saving personal details.",
+        "Homeowners can include their estimate with a consultation request. A Cloudflare Worker recalculates the total and saves the enquiry in Cloudflare D1.",
       ],
     ],
-    stack:
-      "Next.js, TypeScript, Sharp and optional Gemini and Cloudflare D1 integrations",
+    stack: "Next.js, TypeScript, Cloudflare Workers and D1",
   },
   {
     name: "Mint Dental",

@@ -348,7 +348,7 @@ footer {
   display: block;
   padding: 0;
 }
-.projects article > a {
+.projects article {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   align-items: center;
@@ -358,13 +358,14 @@ footer {
 .projects article + article {
   border-top: 1px solid #9996;
 }
-.projects article:nth-child(even) > a {
+.projects article:nth-child(even) {
   grid-template-columns: 1fr 1.4fr;
 }
 .projects article:nth-child(even) .preview {
   order: 1;
 }
 .preview {
+  display: block;
   overflow: hidden;
 }
 .preview img,
@@ -388,11 +389,23 @@ dialog p {
   line-height: 1.45;
   max-width: 50ch;
 }
-.caption span {
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+.project-actions a,
+dialog .live-demo {
   display: inline-block;
   border-bottom: 1px solid;
-  margin-top: 24px;
   padding-bottom: 5px;
+}
+.live-demo {
+  font-weight: 700;
+}
+dialog .live-demo {
+  margin-bottom: 24px;
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -436,8 +449,8 @@ dialog section {
     padding: 48px 0 30px;
     gap: 18px;
   }
-  .projects article > a,
-  .projects article:nth-child(even) > a {
+  .projects article,
+  .projects article:nth-child(even) {
     display: block;
     padding: 36px 0;
   }

@@ -46,7 +46,7 @@ for (const [width, height] of [
   await page.waitForTimeout(1200);
   await page.screenshot({ path: "test-results/review-work" + width + ".jpg" });
 
-  for (const link of await page.locator(".projects a").all()) {
+  for (const link of await page.locator(".projects .preview").all()) {
     const url = await link.getAttribute("href");
     await link.evaluate((el) =>
       el.scrollIntoView({ behavior: "instant", block: "center" }),
@@ -57,6 +57,18 @@ for (const [width, height] of [
       throw Error("Missing image");
     await link.click();
     await page.locator("dialog[open]").waitFor({ timeout: 3000 });
+    if (url === "#luxespace") {
+      for (const selector of [".projects .live-demo", "dialog .live-demo"]) {
+        const demo = page.locator(selector);
+        if (
+          !(await demo.isVisible()) ||
+          (await demo.getAttribute("href")) !==
+            "https://luxespace.karthiknani347.workers.dev/" ||
+          (await demo.getAttribute("target")) !== "_blank"
+        )
+          throw Error("Invalid LuxeSpace demo link");
+      }
+    }
     if (!page.url().endsWith(url)) throw Error("Project mismatch");
     await page.screenshot({
       path: "test-results/" + url.slice(1) + width + ".jpg",

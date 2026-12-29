@@ -2,6 +2,21 @@ import React, { useEffect, useRef, useState } from "react";
 import Reviews from "./Reviews";
 import projects from "../data/projects";
 
+function LiveDemo({ url, name }) {
+  if (!url) return null;
+  return (
+    <a
+      className="live-demo"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={"View live demo of " + name + " (opens in a new tab)"}
+    >
+      View live demo <span aria-hidden="true">&#8599;</span>
+    </a>
+  );
+}
+
 export default function ProjectList() {
   const dialog = useRef(null);
   const [active, select] = useState(null);
@@ -31,27 +46,37 @@ export default function ProjectList() {
         </p>
       </div>
       <div className="projects">
-        {projects.map(({ name, category, url, image, headline, summary }) => (
-          <article className="reveal" key={url}>
-            <a href={url} aria-haspopup="dialog">
-              <div className="preview">
+        {projects.map(
+          ({ name, category, url, liveUrl, image, headline, summary }) => (
+            <article className="reveal" key={url}>
+              <a
+                className="preview"
+                href={url}
+                aria-haspopup="dialog"
+                aria-label={"Explore " + name + " project"}
+              >
                 <img
                   src={image}
                   alt={name + " homepage"}
                   width="1440"
                   height="900"
                 />
-              </div>
+              </a>
               <div className="caption">
                 <small>{category}</small>
                 <h3>{name}</h3>
                 <p className="project-lead">{headline}</p>
                 <p>{summary}</p>
-                <span>Explore project →</span>
+                <div className="project-actions">
+                  <a href={url} aria-haspopup="dialog">
+                    Explore project →
+                  </a>
+                  <LiveDemo url={liveUrl} name={name} />
+                </div>
               </div>
-            </a>
-          </article>
-        ))}
+            </article>
+          ),
+        )}
       </div>
       <dialog
         ref={dialog}
@@ -70,6 +95,7 @@ export default function ProjectList() {
             </form>
             <h2 id="project-title">{active.name}</h2>
             <p className="project-lead">{active.headline}</p>
+            <LiveDemo url={active.liveUrl} name={active.name} />
             <img src={active.image} alt={active.name + " homepage"} />
             {active.details.map(([title, body]) => (
               <section key={title}>
