@@ -1,12 +1,12 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "description": "Personal portfolio built with React, Vite and WebGL",
+  "description": "Studio website built with React, Vite and a project showcase",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/offline.mjs",
     "preview": "vite preview",
-    "test": "npm run build && node tests/review.mjs && node tests/check-motion.mjs && node tests/scroll-test.mjs",
+    "test": "npm run build && node tests/review.mjs && node tests/scroll-test.mjs",
     "format": "prettier --write src scripts tests index.html package.json"
   },
   "type": "module",

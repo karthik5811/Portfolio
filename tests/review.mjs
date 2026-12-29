@@ -31,8 +31,16 @@ for (const [width, height] of [
       document.querySelector("#top").offsetHeight,
     ]),
   );
-  await page.locator(".motion").click({ timeout: 3000 });
-  await page.getByLabel("Play animation").click();
+  const stage = page.locator(".stage");
+  const first = await stage.getAttribute("href");
+  await page.getByLabel("Next project").click();
+  if ((await stage.getAttribute("href")) === first)
+    throw Error("Project did not change");
+  await page.keyboard.press("ArrowLeft");
+  if ((await stage.getAttribute("href")) !== first)
+    throw Error("Previous project did not restore");
+  if (await page.evaluate(() => document.body.scrollWidth > innerWidth))
+    throw Error("Horizontal overflow");
   if (width === 390) await page.locator(".menu").click();
   await page.locator("nav a").first().click();
   await page.waitForTimeout(1200);
@@ -44,21 +52,17 @@ for (const [width, height] of [
       el.scrollIntoView({ behavior: "instant", block: "center" }),
     );
     await page.waitForTimeout(800);
-    if (url.includes("vite"))
-      await page.screenshot({
-        path: "test-results/review-bottom" + width + ".jpg",
-      });
+
     if (!(await link.locator("img").evaluate((img) => img.naturalWidth > 0)))
-      throw Error("missing preview");
-    await page
-      .context()
-      .route(url, (route) =>
-        route.fulfill({ body: "test", contentType: "text/html" }),
-      );
-    const [tab] = await Promise.all([page.waitForEvent("popup"), link.click()]);
-    console.log(width, tab.url());
-    if (tab.url() !== url) throw Error("wrong target");
-    await tab.close();
+      throw Error("Missing image");
+    await link.click();
+    await page.locator("dialog[open]").waitFor({ timeout: 3000 });
+    if (!page.url().endsWith(url)) throw Error("Project mismatch");
+    await page.screenshot({
+      path: "test-results/" + url.slice(1) + width + ".jpg",
+    });
+    await page.keyboard.press("Escape");
+    await page.locator("dialog[open]").waitFor({ state: "hidden" });
   }
   await page.close();
 }

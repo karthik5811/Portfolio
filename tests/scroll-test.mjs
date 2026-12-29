@@ -38,8 +38,7 @@ for (const [width, height] of [
       };
     }),
   );
-  await p.locator(".motion").click({ timeout: 3000 });
-  await p.getByLabel("Play animation").click();
+
   await p.close();
 }
 await b.close();

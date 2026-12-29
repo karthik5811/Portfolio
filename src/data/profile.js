@@ -1,5 +1,5 @@
 export const profile = {
-  name: "Karthik Nani",
+  name: "KN Studio",
   email: "hello@example.com",
-  status: "Available for projects",
+  status: "Taking on new projects",
 };

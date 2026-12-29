@@ -44,9 +44,9 @@ header {
   height: clamp(80px, 12svh, 130px);
 }
 .brand {
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 850;
-  letter-spacing: -0.095em;
+  letter-spacing: -0.065em;
 }
 nav {
   gap: 3vw;
@@ -62,8 +62,7 @@ nav a:hover,
 footer a:hover {
   opacity: 0.6;
 }
-.talk,
-.motion {
+.talk {
   border: 1px solid #ffffff60;
   border-radius: 40px;
   transition: 0.3s;
@@ -79,8 +78,7 @@ footer a:hover {
 .talk:hover span {
   transform: translate(2px, -2px);
 }
-.talk:hover,
-.motion:hover {
+.talk:hover {
   background: var(--paper);
   color: var(--ink);
 }
@@ -96,15 +94,7 @@ footer a:hover {
   overflow: hidden;
   padding: 115px var(--edge);
 }
-.field {
-  position: absolute;
-  width: min(59vw, 92svh);
-  right: 1vw;
-  top: 51%;
-  translate: 0 -50%;
-  z-index: -1;
-  aspect-ratio: 1;
-}
+
 .intro {
   animation: enter 0.9s both;
 }
@@ -126,9 +116,9 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: min(12.2vw, 19svh);
+  font-size: min(9.4vw, 15svh);
   letter-spacing: -0.069em;
-  line-height: 0.84;
+  line-height: 0.91;
   margin: 0.24em 0 0.22em -0.055em;
   font-weight: 610;
 }
@@ -142,34 +132,19 @@ h1 span:last-child {
   display: inline;
 }
 .intro p {
-  font-size: clamp(22px, 2vw, 38px);
+  font-size: clamp(18px, 1.55vw, 32px);
   letter-spacing: -0.035em;
-  line-height: 1.16;
+  line-height: 1.38;
+  max-width: min(34vw, 36ch);
   font-weight: 420;
   color: #d1cfc9;
 }
-.motion,
 .scroll {
   position: absolute;
   bottom: 5svh;
   height: 44px;
 }
-.motion {
-  width: 44px;
-  right: var(--edge);
-  display: grid;
-  place-items: center;
-}
-.pause {
-  width: 9px;
-  height: 12px;
-  border-inline: 2px solid;
-}
-.play {
-  border: 6px solid transparent;
-  border-left: 10px solid;
-  margin-right: -9px;
-}
+
 .scroll {
   font: 23px Arial;
   gap: 14px;
@@ -217,9 +192,7 @@ h3 {
 small {
   font-size: 16px;
 }
-article {
-  animation: enter 0.45s;
-}
+
 strong {
   display: block;
   font-size: clamp(30px, 3vw, 62px);
@@ -255,6 +228,10 @@ footer {
   font-size: 14vw;
   margin-bottom: 30px;
 }
+#contact p {
+  font-size: clamp(18px, 1.7vw, 30px);
+  margin: 0 0 24px;
+}
 #contact a {
   font-size: clamp(22px, 3vw, 60px);
   letter-spacing: -0.04em;
@@ -281,10 +258,10 @@ footer {
 @media (max-width: 760px) {
   header {
     height: 74px;
-    gap: 18px;
+    gap: 10px;
   }
   .brand {
-    font-size: 30px;
+    font-size: clamp(20px, 6vw, 28px);
     margin-right: auto;
   }
   .menu {
@@ -316,22 +293,14 @@ footer {
     font-size: 13px;
   }
   h1 {
-    font-size: min(22vw, 12svh);
+    font-size: min(20vw, 11svh);
     margin-block: 0.24em;
   }
   .intro p {
-    font-size: 20px;
+    max-width: 36ch;
+    font-size: 18px;
   }
-  .field {
-    position: relative;
-    display: block;
-    width: min(95vw, 46svh);
-    right: auto;
-    top: auto;
-    margin: 1svh -3vw 0 auto;
-    translate: none;
-  }
-  .motion,
+
   .scroll {
     bottom: 18px;
   }
@@ -356,7 +325,7 @@ footer {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  *:not(canvas) {
+  * {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
@@ -374,71 +343,204 @@ footer {
   gap: 5vw 3vw;
   border-bottom: 1px solid #9996;
 }
-.projects a {
-  min-width: 0;
+
+.projects {
+  display: block;
+  padding: 0;
 }
-.projects a:first-child {
-  grid-column: 1/-1;
+.projects article > a {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 4vw;
+  grid-template-columns: 1.4fr 1fr;
   align-items: center;
+  gap: 5vw;
+  padding: 5vw 0;
+}
+.projects article + article {
+  border-top: 1px solid #9996;
+}
+.projects article:nth-child(even) > a {
+  grid-template-columns: 1fr 1.4fr;
+}
+.projects article:nth-child(even) .preview {
+  order: 1;
 }
 .preview {
   overflow: hidden;
-  background: #ddd;
 }
-.preview img {
-  filter: grayscale(1);
+.preview img,
+dialog img {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
-  transition: transform 0.7s;
 }
-.caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 18px;
+.preview img {
+  transition: transform 0.6s;
+}
+.projects a:hover img {
+  transform: scale(1.035);
 }
 .caption h3 {
-  font-size: clamp(36px, 4vw, 86px);
-  margin: 0 0 8px;
+  margin: 0.18em 0 0.3em;
 }
-.projects a:first-child .caption {
-  display: grid;
-  gap: 36px;
-}
-.projects a:first-child h3 {
-  font-size: 7vw;
+.caption p,
+dialog p {
+  font-size: clamp(18px, 1.45vw, 25px);
+  line-height: 1.45;
+  max-width: 50ch;
 }
 .caption span {
-  width: fit-content;
+  display: inline-block;
   border-bottom: 1px solid;
-  padding-bottom: 4px;
+  margin-top: 24px;
+  padding-bottom: 5px;
 }
-.projects a:is(:hover, :focus-visible) img {
-  transform: scale(1.04);
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  width: min(800px, 94vw);
+  max-height: 90svh;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  padding: 0 clamp(18px, 4vw, 50px) 42px;
+}
+dialog::backdrop {
+  background: #000b;
+}
+dialog form {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--paper);
+  padding: 18px 0;
+}
+dialog button {
+  padding: 8px;
+}
+dialog h2 {
+  font-size: clamp(44px, 6vw, 82px);
+  margin-bottom: 24px;
+}
+dialog h3 {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.035em;
+}
+dialog section {
+  margin: 32px 0;
 }
 @media (max-width: 760px) {
   #work .split {
     padding: 48px 0 30px;
     gap: 18px;
   }
-  .projects {
+  .projects article > a,
+  .projects article:nth-child(even) > a {
     display: block;
-    padding: 28px 0 0;
+    padding: 36px 0;
   }
-  .projects a,
-  .projects a:first-child {
-    display: block;
-    margin-bottom: 44px;
+  .caption {
+    margin-top: 24px;
   }
-  .projects a:first-child .caption {
-    display: flex;
-    gap: 0;
+}
+.reviews {
+  padding: 6vw var(--edge);
+  border-bottom: 1px solid #9996;
+}
+.review-heading,
+.review-buttons,
+.review-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.review-heading {
+  justify-content: space-between;
+  margin-bottom: clamp(30px, 4vw, 70px);
+}
+.review-heading h2 {
+  font-size: clamp(30px, 4vw, 78px);
+}
+.review-buttons button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #10100f55;
+  font: 22px Arial;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.review-buttons button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.review-window {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.review-track {
+  display: flex;
+  width: calc(var(--count) * 50%);
+}
+.review-track figure {
+  margin: 0;
+  flex: 1 0 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-right: 5vw;
+}
+.review-meta,
+.review-track figcaption {
+  font-size: 15px;
+  color: #58564e;
+}
+.review-meta {
+  flex-wrap: wrap;
+}
+.review-meta span {
+  letter-spacing: 3px;
+  color: var(--ink);
+  font: 22px Arial;
+}
+.review-track blockquote {
+  font-size: clamp(22px, 2.1vw, 42px);
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  margin: 22px 0;
+}
+@media (max-width: 760px) {
+  .reviews {
+    padding-block: 44px;
   }
-  .projects a:first-child h3 {
-    font-size: 36px;
+  .review-track {
+    width: calc(var(--count) * 100%);
+  }
+  .review-meta,
+  .review-buttons {
+    gap: 6px;
+  }
+  .review-meta span {
+    font-size: 18px;
+  }
+}
+
+.caption .project-lead,
+dialog .project-lead {
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  font-size: clamp(21px, 1.8vw, 32px);
+  line-height: 1.18;
+  margin: 0 0 12px;
+}
+dialog .project-lead {
+  margin-bottom: 24px;
+}
+@media (min-width: 761px) {
+  .caption h3 {
+    font-size: clamp(40px, 4.6vw, 88px);
   }
 }

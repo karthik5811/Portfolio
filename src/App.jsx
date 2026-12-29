@@ -1,9 +1,11 @@
+import Packages from "./components/Packages";
 import React, { useState, useEffect } from "react";
-import Field from "./components/Field";
+import Showcase from "./components/Showcase";
 import ProjectList from "./components/ProjectList";
 import { profile } from "./data/profile";
 export default function App() {
   const [menu, toggle] = useState(false);
+  const [plan, setPlan] = useState(null);
   const [copied, copy] = useState("");
   useEffect(() => {
     document
@@ -35,10 +37,10 @@ export default function App() {
             aria-label={profile.name}
             onClick={() => toggle(false)}
           >
-            {profile.name.split(" ").map((x) => x[0])}.
+            {profile.name}.
           </a>
           <nav className={menu ? "open" : ""}>
-            {["Work", "Expertise", "About"].map((n) => (
+            {["Work", "Expertise", "Packages", "About"].map((n) => (
               <a
                 key={n}
                 href={"#" + n.toLowerCase()}
@@ -48,8 +50,15 @@ export default function App() {
               </a>
             ))}
           </nav>
-          <a className="talk" href="#contact" onClick={() => toggle(false)}>
-            Let’s talk <span>↗</span>
+          <a
+            className="talk"
+            href="#contact"
+            onClick={() => {
+              toggle(false);
+              setPlan(null);
+            }}
+          >
+            Get in touch <span>↗</span>
           </a>
           <button
             className="menu"
@@ -65,16 +74,16 @@ export default function App() {
             {profile.status}
           </div>
           <h1>
-            {profile.name.split(" ").map((n) => (
-              <span key={n}>{n}</span>
-            ))}
+            <span>AI &amp;</span>
+            <span>software</span>
+            <span>studio</span>
           </h1>
           <p>
-            AI Integration Specialist
-            <br />& Software Developer
+            We build custom software and connect AI to the tools your business
+            uses every day.
           </p>
         </div>
-        <Field />
+        <Showcase />
         <a className="scroll" href="#work">
           ↓ <span>Scroll to explore</span>
         </a>
@@ -87,15 +96,15 @@ export default function App() {
             {[
               [
                 "AI integration",
-                "I connect language models to your documents and internal systems, with review steps for sensitive decisions.",
+                "We add AI to the tools your team already uses. It can answer questions from your documents, summarise long conversations and draft replies for your team to review.",
               ],
               [
                 "Custom software",
-                "I build customer portals, internal dashboards and the APIs behind them.",
+                "We design and build web applications around how your business works. From customer portals to internal dashboards, we tailor what each person can see and do to their role.",
               ],
               [
                 "Automation",
-                "I connect forms, inboxes and databases so your team can review exceptions without copying data between tools.",
+                "We connect your business tools so routine tasks happen automatically. A new enquiry can update your customer records, notify the right person and schedule a follow-up without anyone retyping the details.",
               ],
             ].map(([q, a]) => (
               <details key={q}>
@@ -105,26 +114,42 @@ export default function App() {
             ))}
           </div>
         </section>
+        <Packages onSelect={setPlan} />
       </div>
       <section className="split reveal" id="about">
-        <h2>About me</h2>
+        <h2>About the studio</h2>
         <p>
-          I’m {profile.name}, an independent developer working with teams
-          worldwide. I handle both the interface people use and the integrations
-          running behind it.
+          {profile.name} helps businesses replace manual work with software. We
+          design the screens your team uses and connect the systems behind them.
         </p>
       </section>
       <section className="split reveal">
-        <h2>How I work</h2>
+        <h2>How we work</h2>
         <p>
-          We start with a walkthrough of one workflow. I build a small prototype
-          for your team to test, then refine it with real examples before
-          rollout and handover.
+          We start with one workflow and build a prototype your team can test.
+          Together we review real examples, refine the software and plan the
+          rollout.
         </p>
       </section>
       <section id="contact">
         <h2>Let’s talk</h2>
-        <a href={"mailto:" + profile.email}>{profile.email} ↗</a>
+        <p>
+          {plan
+            ? plan.name + " · " + plan.prompt
+            : "Tell us what you want to build or automate."}
+        </p>
+        <a
+          href={
+            "mailto:" +
+            profile.email +
+            (plan
+              ? "?subject=" +
+                encodeURIComponent("Quote request for " + plan.name)
+              : "")
+          }
+        >
+          {profile.email} ↗
+        </a>
         <button
           onClick={async () => {
             try {

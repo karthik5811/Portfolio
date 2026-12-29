@@ -1,0 +1,139 @@
+.showcase {
+  width: 47vw;
+  margin-left: auto;
+  animation: enter 0.8s both;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.5;
+  background: linear-gradient(
+    135deg,
+    #aaa69f 0%,
+    #dedbd2 36%,
+    #eeeae1 52%,
+    #c0bbb1 100%
+  );
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    #29241c45,
+    transparent 30%,
+    transparent 69%,
+    #fff9 70%,
+    transparent 98%
+  );
+  filter: blur(16px);
+}
+.laptop {
+  width: 73%;
+  position: relative;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.stage:hover .laptop,
+.stage:focus-visible .laptop {
+  transform: scale(1.06);
+}
+.laptop::before {
+  content: "";
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  bottom: -8%;
+  height: 12%;
+  background: radial-gradient(ellipse, #201b14c9, transparent 70%);
+  filter: blur(5px);
+}
+.display {
+  position: relative;
+  border: 1px solid #aaa;
+  border-radius: 3% 3% 0.7% 0.7% / 5% 5% 1% 1%;
+  padding: 3% 2% 3.6%;
+  background: #090909;
+  box-shadow:
+    0 0 0 1px #31302d,
+    0 14px 28px #18171530;
+}
+.display img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: screen-in 0.45s both;
+}
+@keyframes screen-in {
+  from {
+    opacity: 0.35;
+  }
+}
+.base {
+  position: absolute;
+  width: 124%;
+  left: -12%;
+  bottom: -3%;
+  height: 4.2%;
+  background: linear-gradient(#fff, #aaa 14%, #ccc 48%, #888 55%, #323232 98%);
+  border-radius: 0 0 6% 6% / 0 0 90% 90%;
+  box-shadow: 0 4px 4px -1px #0008;
+}
+.base::after {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 15%;
+  height: 43%;
+  background: linear-gradient(90deg, #555, #aaa 10% 90%, #555);
+  border-radius: 0 0 8px 8px;
+}
+.showcase-bar,
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.showcase-bar {
+  margin-top: 20px;
+  justify-content: space-between;
+}
+.showcase-bar small {
+  font-size: 14px;
+  color: #bab8b2;
+}
+.showcase-bar a {
+  display: block;
+  width: fit-content;
+  font-size: clamp(24px, 2vw, 36px);
+  letter-spacing: -0.04em;
+  margin-top: 4px;
+}
+.showcase-bar span {
+  font: 18px Arial;
+}
+.switcher button {
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font: 22px Arial;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.switcher button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .showcase {
+    width: 100%;
+    margin: clamp(30px, 5svh, 60px) 0 24px;
+  }
+  .showcase-bar {
+    margin-top: 14px;
+  }
+}

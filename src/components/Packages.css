@@ -1,0 +1,71 @@
+#packages {
+  padding-bottom: 6vw;
+}
+#packages .split {
+  padding: 6vw 0 4vw;
+}
+.plan {
+  margin: 0 var(--edge);
+  padding: 3.5vw 0;
+  display: grid;
+  grid-template-columns: 32% 1fr auto;
+  gap: 4vw;
+  align-items: start;
+  border-bottom: 1px solid #9996;
+}
+.plan h3 {
+  font-size: clamp(30px, 3.3vw, 70px);
+  margin: 0 0 14px;
+  letter-spacing: -0.05em;
+}
+.plan p {
+  font-size: clamp(17px, 1.3vw, 24px);
+  line-height: 1.45;
+  max-width: 49ch;
+}
+.plan div:first-child p {
+  max-width: 29ch;
+  color: #57564f;
+}
+.plan .outcome {
+  margin-top: 16px;
+  font-weight: 660;
+}
+.plan a {
+  padding: 11px 16px;
+  border: 1px solid #10100f66;
+  border-radius: 40px;
+  justify-self: start;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.plan a:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (max-width: 1000px) {
+  .plan {
+    grid-template-columns: 37% 1fr;
+    gap: 20px;
+  }
+  .plan a {
+    grid-column: 2;
+  }
+}
+@media (max-width: 760px) {
+  #packages .split {
+    padding: 48px 0 30px;
+    gap: 18px;
+  }
+  .plan {
+    grid-template-columns: 1fr;
+    padding: 32px 0;
+  }
+  .plan a {
+    grid-column: 1;
+  }
+  .plan div:first-child p {
+    max-width: none;
+  }
+}
