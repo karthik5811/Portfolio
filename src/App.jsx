@@ -1,3 +1,5 @@
+import Contact from "./components/Contact";
+import { services } from "./data/services";
 import Packages from "./components/Packages";
 import React, { useState, useEffect } from "react";
 import Showcase from "./components/Showcase";
@@ -5,19 +7,14 @@ import ProjectList from "./components/ProjectList";
 import { profile } from "./data/profile";
 export default function App() {
   const [menu, toggle] = useState(false);
-  const [plan, setPlan] = useState(null);
-  const [copied, copy] = useState("");
+  const initial = new URLSearchParams(location.search).get("service");
+  const [service, setService] = useState(
+    services.includes(initial) ? initial : "Not sure yet",
+  );
   useEffect(() => {
     document
       .getElementById(location.hash.slice(1))
       ?.scrollIntoView({ behavior: "instant" });
-    const observer = new IntersectionObserver((entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) e.target.classList.add("seen");
-      }),
-    );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
   }, []);
   return (
     <main>
@@ -55,7 +52,7 @@ export default function App() {
             href="#contact"
             onClick={() => {
               toggle(false);
-              setPlan(null);
+              setService("Not sure yet");
             }}
           >
             Get in touch <span>↗</span>
@@ -74,13 +71,12 @@ export default function App() {
             {profile.status}
           </div>
           <h1>
-            <span>AI &amp;</span>
-            <span>software</span>
-            <span>studio</span>
+            <span>Less busywork.</span>
+            <span>More time for customers.</span>
           </h1>
           <p>
-            We build custom software and connect AI to the tools your business
-            uses every day.
+            We build websites, AI assistants and automations that handle routine
+            work for small businesses.
           </p>
         </div>
         <Showcase />
@@ -89,7 +85,7 @@ export default function App() {
         </a>
       </section>
       <div className="paper">
-        <ProjectList />
+        <ProjectList onSelect={setService} />
         <section id="expertise" className="split reveal">
           <h2>Expertise</h2>
           <div>
@@ -107,17 +103,20 @@ export default function App() {
                 "We connect your business tools so routine tasks happen automatically. A new enquiry can update your customer records, notify the right person and schedule a follow-up without anyone retyping the details.",
               ],
             ].map(([q, a]) => (
-              <details key={q}>
+              <details open key={q}>
                 <summary>{q}</summary>
                 <p>{a}</p>
               </details>
             ))}
           </div>
         </section>
-        <Packages onSelect={setPlan} />
+        <Packages onSelect={(plan) => setService(plan.name)} />
       </div>
       <section className="split reveal" id="about">
-        <h2>About the studio</h2>
+        <div>
+          <h2>About the studio</h2>
+          <small>Built by Karthik Anyapu</small>
+        </div>
         <p>
           {profile.name} helps businesses replace manual work with software. We
           design the screens your team uses and connect the systems behind them.
@@ -131,40 +130,12 @@ export default function App() {
           rollout.
         </p>
       </section>
-      <section id="contact">
-        <h2>Let’s talk</h2>
-        <p>
-          {plan
-            ? plan.name + " · " + plan.prompt
-            : "Tell us what you want to build or automate."}
-        </p>
-        <a
-          href={
-            "mailto:" +
-            profile.email +
-            (plan
-              ? "?subject=" +
-                encodeURIComponent("Quote request for " + plan.name)
-              : "")
-          }
-        >
-          {profile.email} ↗
-        </a>
-        <button
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(profile.email);
-              copy("Copied");
-            } catch {
-              copy("Select the address to copy");
-            }
-            setTimeout(() => copy(""), 2500);
-          }}
-        >
-          {copied || "Copy email"}
-        </button>
-      </section>
+      <Contact service={service} setService={setService} />
       <footer>
+        <div className="socials">
+          <a href={profile.linkedin}>LinkedIn ↗</a>
+          <a href={profile.github}>GitHub ↗</a>
+        </div>
         {profile.name}
         <a href="#top">Back to top ↑</a>
       </footer>

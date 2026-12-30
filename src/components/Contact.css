@@ -1,0 +1,119 @@
+#contact h2 {
+  font-size: clamp(54px, 7vw, 140px);
+  margin-bottom: 22px;
+}
+#contact p {
+  font-size: clamp(20px, 1.8vw, 32px);
+  max-width: 26ch;
+}
+.contact-options,
+.email-line,
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  align-items: center;
+}
+.contact-options {
+  margin: 32px 0 22px;
+}
+.contact-options a,
+.submit,
+.build-similar {
+  border-radius: 40px;
+  padding: 13px 19px;
+  border: 1px solid #888;
+  display: inline-block;
+  transition: 0.25s;
+}
+.email-line button,
+.socials a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.email-line button {
+  color: #c4c1b9;
+}
+.intake,
+.intake fieldset,
+.intake label {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+.intake fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 26px 18px;
+}
+.intake label {
+  gap: 8px;
+  font-size: 16px;
+}
+.intake label:nth-child(n + 3) {
+  grid-column: 1/-1;
+}
+.intake :is(input, select, textarea) {
+  background: #1e1e1b;
+  border: 1px solid #55554c;
+  font: inherit;
+  color: inherit;
+  border-radius: 5px;
+  padding: 14px;
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  color-scheme: dark;
+}
+.intake :is(input, textarea)::placeholder {
+  color: #b4b1a8;
+}
+.intake small {
+  font-size: 14px;
+  color: #c4c1b9;
+}
+.submit,
+.contact-options a:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.submit {
+  justify-self: start;
+  min-width: 160px;
+}
+.submit:disabled {
+  opacity: 0.7;
+}
+.build-similar {
+  background: var(--ink);
+  color: var(--paper);
+  margin-top: 25px;
+}
+dialog ul {
+  font-size: 18px;
+  line-height: 1.5;
+  padding-left: 1.2em;
+}
+dialog small:last-of-type {
+  display: block;
+}
+#about small {
+  display: block;
+  margin-top: 16px;
+}
+#expertise details p {
+  max-width: 48ch;
+}
+footer {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+@media (max-width: 960px) {
+  .intake fieldset {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

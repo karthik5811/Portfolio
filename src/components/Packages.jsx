@@ -5,13 +5,13 @@ const plans = [
   {
     name: "Prototype",
     type: "Design",
-    goal: "Test one idea with your team before you build it.",
+    goal: "Test an idea with a prototype or launch a single landing page.",
     includes: [
       "One key user journey",
-      "Clickable demo with sample data",
+      "Clickable demo or landing page",
       "First release plan",
     ],
-    pricing: "Quoted by screen count and complexity",
+    pricing: "From $200 · 3–5 days",
     prompt: "What should people be able to do in the prototype?",
   },
   {
@@ -19,11 +19,11 @@ const plans = [
     type: "Build",
     goal: "Launch a working product your customers can use.",
     includes: [
-      "Core features and integrations",
+      "Core features or AI integration",
       "Desktop and mobile testing",
       "Deployment, source code and guide",
     ],
-    pricing: "Quoted by features and integrations",
+    pricing: "From $500 · 1–2 weeks",
     prompt: "Who will use the product, and what must work on launch day?",
   },
   {
@@ -35,7 +35,7 @@ const plans = [
       "Bug fixes and improvements",
       "Release notes and next steps",
     ],
-    pricing: "Monthly quote based on workload",
+    pricing: "From $150/month",
     prompt: "What is already live, and where does your team need help?",
   },
 ];
@@ -46,8 +46,8 @@ export default function Packages({ onSelect }) {
       <div className="split reveal">
         <h2 id="package-title">Compare plans</h2>
         <p>
-          Choose a starting point. We’ll confirm the scope, timeline and price
-          before work begins.
+          Prices in USD. Timelines are typical estimates. We’ll confirm the
+          scope, timeline and price before work begins.
         </p>
       </div>
       <div className="plan-grid">

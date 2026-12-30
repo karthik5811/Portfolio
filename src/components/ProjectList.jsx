@@ -17,7 +17,7 @@ function LiveDemo({ url, name }) {
   );
 }
 
-export default function ProjectList() {
+export default function ProjectList({ onSelect }) {
   const dialog = useRef(null);
   const [active, select] = useState(null);
   useEffect(() => {
@@ -103,7 +103,27 @@ export default function ProjectList() {
                 <p>{body}</p>
               </section>
             ))}
+            <section>
+              <h3>Business benefits</h3>
+              <ul>
+                {active.benefits.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </section>
             <small>{active.stack}</small>
+            <div>
+              <a
+                className="build-similar"
+                href="#contact"
+                onClick={() => {
+                  onSelect(active.category);
+                  dialog.current.close();
+                }}
+              >
+                Build something like this →
+              </a>
+            </div>
           </>
         )}
       </dialog>

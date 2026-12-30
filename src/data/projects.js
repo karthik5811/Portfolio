@@ -8,13 +8,18 @@ export default [
     category: "E-commerce",
     url: "#forme",
     image: forme,
+    benefits: [
+      "Let shoppers save favourites before creating an account.",
+      "Give customers a way to compare styles before checkout.",
+      "Keep quantities separate by size to avoid order mix-ups.",
+    ],
     headline: "The fitting room starts with a photo.",
     summary:
       "A shirt looks great on the model. How will it look on you? FORME lets shoppers save a shortlist, explore a virtual try-on and pick a size without losing their place.",
     details: [
       [
         "A shortlist without a sign-up",
-        "Shoppers browse 20 shirts priced in rupees and save favourites as guests. They can come back to a linen shirt they liked without searching the catalogue again.",
+        "Shoppers browse 20 shirts and save favourites as guests. In a US catalogue, for example, a $35 shirt and a $45 shirt make an $80 cart. These sample prices illustrate the same flow as the original Indian storefront.",
       ],
       [
         "A closer look before checkout",
@@ -33,6 +38,10 @@ export default [
     url: "#luxespace",
     liveUrl: "https://luxespace.karthiknani347.workers.dev/",
     image: luxe,
+    benefits: [
+      "Help homeowners check budget fit before a consultation.",
+      "Send designers a brief with room measurements and an estimate.",
+    ],
     headline: "A new room, before the first coat of paint.",
     summary:
       "Start with a photo of the room you have. LuxeSpace brings a design preview and a budget estimate together, so the first conversation with a designer starts with a concrete plan.",
@@ -58,6 +67,11 @@ export default [
     url: "#mint-dental",
     liveUrl: "https://mint-dental-demo.karthiknani347.workers.dev/",
     image: mint,
+    benefits: [
+      "Accept bookings after hours in English and Spanish.",
+      "Let visitors reschedule without a phone call.",
+      "Queue reminders and manage availability from one calendar.",
+    ],
     headline: "The front desk, after hours.",
     summary:
       "It’s late, the clinic is closed and tomorrow’s plans have changed. Mint Dental lets visitors ask about opening hours, find a time and move a booking without waiting for a callback.",

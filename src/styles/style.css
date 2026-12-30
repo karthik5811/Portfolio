@@ -96,6 +96,7 @@ footer a:hover {
 }
 
 .intro {
+  width: 39vw;
   animation: enter 0.9s both;
 }
 .status,
@@ -116,7 +117,7 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: min(9.4vw, 15svh);
+  font-size: min(5.9vw, 10svh);
   letter-spacing: -0.069em;
   line-height: 0.91;
   margin: 0.24em 0 0.22em -0.055em;
@@ -125,9 +126,7 @@ h1 {
 h1 span {
   display: block;
 }
-h1:after {
-  content: ".";
-}
+
 h1 span:last-child {
   display: inline;
 }
@@ -220,34 +219,8 @@ details {
   margin-bottom: 22px;
   border-bottom: 1px solid #9997;
 }
-#contact,
 footer {
   padding: 5vw var(--edge);
-}
-#contact h2 {
-  font-size: 14vw;
-  margin-bottom: 30px;
-}
-#contact p {
-  font-size: clamp(18px, 1.7vw, 30px);
-  margin: 0 0 24px;
-}
-#contact a {
-  font-size: clamp(22px, 3vw, 60px);
-  letter-spacing: -0.04em;
-}
-#contact button {
-  margin-left: 25px;
-  text-decoration: underline;
-}
-.reveal {
-  transition:
-    opacity 0.65s,
-    transform 0.65s;
-}
-.reveal:not(.seen) {
-  opacity: 0;
-  transform: translateY(22px);
 }
 @keyframes enter {
   from {
@@ -293,8 +266,11 @@ footer {
     font-size: 13px;
   }
   h1 {
-    font-size: min(20vw, 11svh);
+    font-size: min(12vw, 8svh);
     margin-block: 0.24em;
+  }
+  .intro {
+    width: 100%;
   }
   .intro p {
     max-width: 36ch;
@@ -315,13 +291,6 @@ footer {
   }
   details p {
     font-size: 18px !important;
-  }
-  #contact {
-    padding-block: 70px;
-  }
-  #contact button {
-    display: block;
-    margin: 24px 0 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
